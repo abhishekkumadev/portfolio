@@ -1,0 +1,250 @@
+:root {
+  /* Fonts */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Light Palette — Editorial Parchment & Deep Spruce */
+  --bg: #f6f4ef;
+  --bg-elevated: #fbfaf7;
+  --surface: #ffffff;
+  --surface-subtle: #ece8df;
+  --surface-hover: #f2efe8;
+
+  --ink: #121619;
+  --ink-secondary: #2e363c;
+  --ink-muted: #525b63;
+  --ink-faint: #6f7880;
+
+  --border: #ddd7cb;
+  --border-strong: #c5bdb0;
+
+  --accent: #0f5257;
+  --accent-hover: #0a3c40;
+  --accent-soft: #e2efef;
+  --accent-ink: #ffffff;
+
+  --warm: #c2592a;
+  --warm-soft: #f8ebe4;
+
+  --shadow-sm: 0 1px 2px rgba(18, 22, 25, 0.05);
+  --shadow-md: 0 10px 30px rgba(18, 22, 25, 0.06), 0 2px 6px rgba(18, 22, 25, 0.04);
+  --shadow-lg: 0 24px 60px rgba(18, 22, 25, 0.14), 0 4px 14px rgba(18, 22, 25, 0.08);
+
+  --header-bg: rgba(246, 244, 239, 0.86);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --max-width: 1120px;
+}
+
+:root[data-theme='dark'] {
+  /* Dark Palette — Obsidian Slate & Luminous Teal */
+  --bg: #0d1113;
+  --bg-elevated: #12171a;
+  --surface: #151c20;
+  --surface-subtle: #1c2429;
+  --surface-hover: #1d262c;
+
+  --ink: #eff2f3;
+  --ink-secondary: #cdd5d9;
+  --ink-muted: #98a3ab;
+  --ink-faint: #78848d;
+
+  --border: #242e35;
+  --border-strong: #34414b;
+
+  --accent: #52c1c7;
+  --accent-hover: #72d2d7;
+  --accent-soft: #132c2f;
+  --accent-ink: #0a1416;
+
+  --warm: #e68c57;
+  --warm-soft: #2e1f17;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+
+  --header-bg: rgba(13, 17, 19, 0.84);
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(
+    ellipse 80% 50% at 50% -10%,
+    var(--accent-soft),
+    transparent 65%
+  );
+  background-repeat: no-repeat;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 18px;
+  }
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Print Styles — clean one/two-page CV export */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5pt;
+  }
+
+  .no-print,
+  .site-header,
+  .hero-actions,
+  .contact-form-card,
+  .filter-bar,
+  .modal-backdrop,
+  .footer-top-btn {
+    display: none !important;
+  }
+
+  .section {
+    padding: 18px 0 !important;
+    border-top: 1px solid #d9d9d9 !important;
+  }
+
+  .card,
+  .exp-card,
+  .skill-card,
+  .edu-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+    border-color: #d0d0d0 !important;
+    background: #ffffff !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
